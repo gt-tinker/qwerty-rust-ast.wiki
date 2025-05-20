@@ -17,7 +17,7 @@ expr ::= Variable(name: str)
        | Tensor(vals: expr[])
        | BasisTranslation(bin: basis, bout: basis)
        | Predicated(then_func: expr, else_func: expr, pred: basis)
-       | NonUniformSuperpos(pairs: (double, vec)[])
+       | NonUniformSuperpos(pairs: (double, qlit)[])
        | Conditional(then: expr, else: expr, cond: expr)
        | qlit
 
