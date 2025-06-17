@@ -44,7 +44,7 @@ stmt ::= Assign(lhs: str, rhs: expr)
        | Return(val: expr)
 
 func ::= FunctionDef(name: str, args: (type, str)[], ret_type: type,
-                     body: stmt[])
+                     body: stmt[], bool is_rev)
 
 prog ::= Program(funcs: func[])
 ```
