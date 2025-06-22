@@ -23,7 +23,7 @@ expr ::= Variable(name: str)
 
 qlit ::= ZeroQubit
        | OneQubit
-       | QubitTilt(q: qlit)
+       | QubitTilt(q: qlit, angle_deg: float)
        | UniformSuperpos(q1: qlit, q2: qlit)
        | QubitTensor(qs: qlit[])
 
@@ -31,7 +31,7 @@ vec ::= ZeroVector
       | OneVector
       | PadVector
       | TargetVector
-      | VectorTilt(q: qlit)
+      | VectorTilt(q: qlit, angle_deg: float)
       | UniformVectorSuperpos(q1: qlit, q2: qlit)
       | VectorTensor(qs: qlit[])
 
