@@ -5,17 +5,19 @@ bit_type ::= FuncType(in_ty: BitRegType, out_ty: BitRegType)
            | RevFuncType(in_out_ty: BitRegType)
            | BitRegType(dim: uint)
 
+bit_binary_op ::= And
+                | Or
+                | Xor
+
+bit_rotate_op ::= Rotr
+                | Rotl
+
 bit_expr ::= Variable(name: str)
            | Slice(val: bit_expr, lower: uint, upper: uint)
            | BitUnaryNot(val: bit_expr)
-           | BitBinaryAnd(left: bit_expr, right: bit_expr)
-           | BitBinaryOr(left: bit_expr, right: bit_expr)
-           | BitBinaryXor(left: bit_expr, right: bit_expr)
-           | BitBinaryRotr(val: bit_expr, amt: bit_expr)
-           | BitBinaryRotl(val: bit_expr, amt: bit_expr)
-           | BitReduceAnd(val: bit_expr)
-           | BitReduceOr(val: bit_expr)
-           | BitReduceXor(val: bit_expr)
+           | BitBinaryOp(op: bit_binary_op, left: bit_expr, right: bit_expr)
+           | BitReduceOp(op: bit_binary_op, val: bit_expr)
+           | BitRotateOp(op: bit_rotate_op, val: bit_expr, amt: bit_expr)
            | BitConcat(left: bit_expr, right: bit_expr)
            | BitRepeat(val: bit_expr, amt: uint)
            | ModMul(x: uint, j: uint, y: bit_expr, modN: uint)
