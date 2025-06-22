@@ -1,3 +1,5 @@
+## `@qpu` DSL Grammar
+
 ```
 type ::= FuncType(in_ty: type, out_ty: type)
        | RevFuncType(in_out_ty: type)
