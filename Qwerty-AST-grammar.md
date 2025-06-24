@@ -68,9 +68,9 @@ vec ::= ZeroVector
       | OneVector
       | PadVector
       | TargetVector
-      | VectorTilt(q: qlit, angle_deg: float)
-      | UniformVectorSuperpos(q1: qlit, q2: qlit)
-      | VectorTensor(qs: qlit[])
+      | VectorTilt(q: vec, angle_deg: float)
+      | UniformVectorSuperpos(q1: vec, q2: vec)
+      | VectorTensor(qs: vec[])
 
 basis ::= BasisLiteral(vecs: vec[])
         | EmptyBasisLiteral
