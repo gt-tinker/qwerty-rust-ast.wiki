@@ -39,6 +39,7 @@ bit_func ::= BitFunctionDef(name: str, args: (bit_type, str)[],
 type ::= FuncType(in_ty: type, out_ty: type)
        | RevFuncType(in_out_ty: type)
        | RegType(elem_ty: reg_kind, dim: uint)
+       | TupleType(tys: type[])
        | UnitType
 
 reg_kind ::= Bit
