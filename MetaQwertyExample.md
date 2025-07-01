@@ -14,11 +14,15 @@ def kernel() -> bit[N]:
            | ({'0','1'}**N).measure])
 ```
 
-(`num_iter` is some Python `int` variable and `oracle` is a classical function.)
+We assume the following:
+1. `num_iter` is some Python `int` variable
+2. `oracle` is a classical function
+3. `num_iter=3` and `N=4`
 
-Expands to... (`num_iter=3` and `N=4`)
+The remainder of this page shows how the metaQwerty code above is expanded to
+Qwerty code.
 
-Step 1: replace all dimension variables:
+Step 1: Replace all dimension variables:
 
 ```python
 @qpu
@@ -34,7 +38,7 @@ def kernel() -> bit[4]:
            | measure**4])
 ```
 
-Step 2: expand macros (one round):
+Step 2: Expand macros:
 
 ```python
 @qpu
@@ -49,7 +53,7 @@ def kernel() -> bit[4]:
                    | std.measure**4])
 ```
 
-Step 3: expand macros (second round):
+Step 3: Expand more macros:
 
 ```python
 @qpu
@@ -64,8 +68,7 @@ def kernel() -> bit[4]:
                    | {'0','1'}.measure**4])
 ```
 
-Step 4: expand repeat constructs/exponentiations (third round), producing a
-Qwerty AST:
+Step 4: Expand repeat constructs/exponentiations, producing a Qwerty AST:
 
 ```python
 @qpu
