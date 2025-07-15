@@ -19,7 +19,7 @@ bit_expr ::= Variable(name: str)
            | BitConcat(left: bit_expr, right: bit_expr)
            | BitRepeat(val: bit_expr, amt: uint)
            | ModMul(x: uint, j: uint, y: bit_expr, modN: uint)
-           | BitLiteral(val: uint, n_bits: uint)
+           | BitLiteral(val: big_int, n_bits: uint)
 
 bit_stmt ::= Expr(val: bit_expr)
            | Assign(lhs: str, rhs: bit_expr)
