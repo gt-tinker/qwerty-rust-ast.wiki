@@ -37,6 +37,7 @@ bit_func ::= BitFunctionDef(name: str, args: (bit_type, str)[],
 type ::= FuncType(in_ty: type, out_ty: type)
        | RevFuncType(in_out_ty: type)
        | ClassicalFuncType(in_dim: uint, out_dim: uint)
+       | ClassicalRevFuncType(in_out_dim: uint)
        | RegType(elem_ty: reg_kind, dim: uint)
        | TupleType(tys: type[])
        | UnitType
@@ -45,8 +46,13 @@ reg_kind ::= Bit
            | Qubit
            | Basis
 
+embed_kind ::= Sign
+             | Xor
+             | InPlace
+
 expr ::= Variable(name: str)
        | UnitLiteral
+       | EmbedClassical(name: str, embed_kind: embed_kind)
        | Adjoint(func: expr)
        | Pipe(lhs: expr, rhs: expr)
        | Measure(b: basis)
