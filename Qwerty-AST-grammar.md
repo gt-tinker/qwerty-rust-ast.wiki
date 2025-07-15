@@ -1,9 +1,7 @@
 ## `@classical` DSL Grammar
 
 ```
-bit_type ::= FuncType(in_ty: BitRegType, out_ty: BitRegType)
-           | RevFuncType(in_out_ty: BitRegType)
-           | BitRegType(dim: uint)
+bit_type ::= BitRegType(dim: uint)
 
 bit_binary_op ::= And
                 | Or
@@ -38,6 +36,7 @@ bit_func ::= BitFunctionDef(name: str, args: (bit_type, str)[],
 ```
 type ::= FuncType(in_ty: type, out_ty: type)
        | RevFuncType(in_out_ty: type)
+       | ClassicalFuncType(in_dim: uint, out_dim: uint)
        | RegType(elem_ty: reg_kind, dim: uint)
        | TupleType(tys: type[])
        | UnitType
