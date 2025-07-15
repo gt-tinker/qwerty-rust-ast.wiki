@@ -52,7 +52,7 @@ embed_kind ::= Sign
 
 expr ::= Variable(name: str)
        | UnitLiteral
-       | EmbedClassical(name: str, embed_kind: embed_kind)
+       | EmbedClassical(func: expr, embed_kind: embed_kind)
        | Adjoint(func: expr)
        | Pipe(lhs: expr, rhs: expr)
        | Measure(b: basis)
