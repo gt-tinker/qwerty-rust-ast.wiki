@@ -3,6 +3,8 @@
 ```
 bit_type ::= BitRegType(dim: uint)
 
+bit_unary_op ::= Not
+
 bit_binary_op ::= And
                 | Or
                 | Xor
@@ -12,14 +14,14 @@ bit_rotate_op ::= Rotr
 
 bit_expr ::= Variable(name: str)
            | Slice(val: bit_expr, lower: uint, upper: uint)
-           | BitUnaryNot(val: bit_expr)
-           | BitBinaryOp(op: bit_binary_op, left: bit_expr, right: bit_expr)
-           | BitReduceOp(op: bit_binary_op, val: bit_expr)
-           | BitRotateOp(op: bit_rotate_op, val: bit_expr, amt: bit_expr)
-           | BitConcat(left: bit_expr, right: bit_expr)
-           | BitRepeat(val: bit_expr, amt: uint)
+           | UnaryOp(op: bit_unary_op, val: bit_expr)
+           | BinaryOp(op: bit_binary_op, left: bit_expr, right: bit_expr)
+           | ReduceOp(op: bit_binary_op, val: bit_expr)
+           | RotateOp(op: bit_rotate_op, val: bit_expr, amt: bit_expr)
+           | Concat(left: bit_expr, right: bit_expr)
+           | Repeat(val: bit_expr, amt: uint)
            | ModMul(x: uint, j: uint, y: bit_expr, modN: uint)
-           | BitLiteral(val: big_int, n_bits: uint)
+           | BitLiteral(val: big_uint, n_bits: uint)
 
 bit_stmt ::= Expr(val: bit_expr)
            | Assign(lhs: str, rhs: bit_expr)
@@ -52,7 +54,7 @@ embed_kind ::= Sign
 
 expr ::= Variable(name: str)
        | UnitLiteral
-       | EmbedClassical(func: expr, embed_kind: embed_kind)
+       | EmbedClassical(func_name: str, embed_kind: embed_kind)
        | Adjoint(func: expr)
        | Pipe(lhs: expr, rhs: expr)
        | Measure(b: basis)
@@ -62,6 +64,7 @@ expr ::= Variable(name: str)
        | Predicated(then_func: expr, else_func: expr, pred: basis)
        | NonUniformSuperpos(pairs: (double, qlit)[])
        | Conditional(then: expr, else: expr, cond: expr)
+       | BitLiteral(val: big_uint, n_bits: uint)
        | qlit
 
 qlit ::= ZeroQubit
